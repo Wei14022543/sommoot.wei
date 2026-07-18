@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Name — Illustration Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE9E0;
+    --paper-dim:#E3DDCE;
+    --ink:#17181A;
+    --ink-soft:#57554D;
+    --red:#B8242B;
+    --strip:#141414;
+    --strip-text:#EDE9E0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans','Noto Sans Thai',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .serif{font-family:'Instrument Serif',serif;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* sprocket strip */
+  .strip{
+    background:var(--strip);
+    color:var(--strip-text);
+    display:flex;
+    align-items:center;
+    height:34px;
+    overflow:hidden;
+    position:relative;
+  }
+  .strip .holes{
+    display:flex;
+    gap:22px;
+    padding:0 20px;
+    width:100%;
+    justify-content:space-between;
+  }
+  .strip .holes span{
+    width:9px; height:9px; border-radius:2px;
+    background:var(--paper);
+    opacity:.85;
+    flex-shrink:0;
+  }
+
+  /* nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid rgba(23,24,26,0.15);
+  }
+  nav.wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 32px;
+  }
+  .logo{font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:15px; letter-spacing:1px;}
+  .logo span{color:var(--red);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--ink-soft);}
+  .navlinks a{color:inherit; text-decoration:none;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:focus-visible{outline:2px solid var(--red); outline-offset:3px;}
+
+  /* hero */
+  .hero{padding:76px 0 64px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .frame-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--red);
+    letter-spacing:1.5px;
+    display:block;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Instrument Serif',serif;
+    font-weight:400;
+    font-size:52px;
+    line-height:1.12;
+    margin-bottom:22px;
+  }
+  h1 em{font-style:italic; color:var(--red);}
+  .hero p{
+    color:var(--ink-soft);
+    font-size:16px;
+    max-width:420px;
+    margin-bottom:28px;
+  }
+  .cta-row{display:flex; gap:14px; align-items:center;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:12px 22px;
+    background:var(--ink);
+    color:var(--paper);
+    border:1px solid var(--ink);
+    text-decoration:none;
+    display:inline-block;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--ink-soft);}
+
+  /* selected frame with grease pencil circle */
+  .selected-frame{position:relative; aspect-ratio:4/5;}
+  .selected-frame .plate{
+    width:100%; height:100%;
+    background:
+      radial-gradient(circle at 30% 25%, #d8cdb8 0%, transparent 45%),
+      linear-gradient(160deg,#3a4a46,#1d2624 70%);
+    position:relative;
+    overflow:hidden;
+  }
+  .selected-frame .plate::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 14px);
+  }
+  .selected-frame .tag{
+    position:absolute; bottom:14px; left:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; color:var(--paper);
+    background:rgba(0,0,0,0.45);
+    padding:4px 8px;
+  }
+  .circle-mark{
+    position:absolute; top:50%; left:50%;
+    width:78%; height:66%;
+    transform:translate(-50%,-52%) rotate(-4deg);
+    border:2.5px solid var(--red);
+    border-radius:48% 52% 45% 55% / 55% 45% 55% 45%;
+    pointer-events:none;
+  }
+
+  /* section headers */
+  .section-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin:0 0 30px;
+    border-bottom:1px solid rgba(23,24,26,0.15);
+    padding-bottom:14px;
+  }
+  .section-head h2{
+    font-family:'Instrument Serif',serif; font-weight:400; font-size:28px;
+  }
+  .section-head .count{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);}
+
+  /* contact sheet gallery */
+  .gallery{padding:70px 0 40px;}
+  .sheet{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:3px;
+    background:rgba(23,24,26,0.15);
+    border:1px solid rgba(23,24,26,0.15);
+  }
+  .frame{
+    position:relative;
+    aspect-ratio:1/1;
+    background:var(--paper);
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .frame .art{
+    position:absolute; inset:0;
+    transition:transform .35s ease;
+  }
+  .frame:hover .art{transform:scale(1.06);}
+  .frame .num{
+    position:absolute; top:8px; left:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px; color:rgba(255,255,255,0.85);
+    z-index:2;
+  }
+  .frame .cap{
+    position:absolute; bottom:0; left:0; right:0;
+    padding:8px 10px;
+    background:linear-gradient(transparent, rgba(0,0,0,0.55));
+    color:#fff;
+    font-size:11px;
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .frame:hover .cap{opacity:1; transform:translateY(0);}
+  .frame.pick .circle-mark{
+    width:70%; height:70%;
+    transform:translate(-50%,-50%) rotate(6deg);
+    border-width:2px;
+  }
+  .frame.pick .num{color:var(--red); font-weight:500;}
+  .frame{border:0; background:none; padding:0; text-align:left; font:inherit; color:inherit;}
+
+  /* modal (lightbox) */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(10,10,10,0.82);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:100;
+    padding:32px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--paper);
+    max-width:920px; width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    position:relative;
+  }
+  .modal-art{
+    aspect-ratio:4/5;
+    position:relative;
+    overflow:hidden;
+  }
+  .modal-art .circle-mark{width:74%; height:64%;}
+  .modal-body{padding:36px 32px; display:flex; flex-direction:column;}
+  .modal-body .mono{font-size:11px; color:var(--red); display:block; margin-bottom:14px;}
+  .modal-body h3{font-family:'Instrument Serif',serif; font-size:30px; font-weight:400; margin-bottom:14px;}
+  .modal-body p{color:var(--ink-soft); font-size:14px; margin-bottom:14px;}
+  .modal-meta{
+    margin-top:auto;
+    padding-top:18px;
+    border-top:1px solid rgba(23,24,26,0.15);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .modal-close{
+    position:absolute; top:14px; right:14px;
+    width:34px; height:34px;
+    border:1px solid rgba(23,24,26,0.25);
+    background:var(--paper);
+    cursor:pointer;
+    font-size:16px;
+    line-height:1;
+    z-index:2;
+  }
+  .modal-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:38px; height:38px;
+    border:1px solid rgba(255,255,255,0.4);
+    background:rgba(0,0,0,0.35);
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+    z-index:2;
+  }
+  .modal-nav.prev{left:16px;}
+  .modal-nav.next{right:16px;}
+  @media (max-width:700px){
+    .modal{grid-template-columns:1fr; max-height:92vh;}
+    .modal-art{aspect-ratio:16/10;}
+    .modal-overlay{padding:16px;}
+  }
+
+  /* about */
+  .about{padding:70px 0;}
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .loupe-card{
+    background:var(--paper-dim);
+    border:1px solid rgba(23,24,26,0.15);
+    padding:26px;
+  }
+  .loupe-card .mono{color:var(--red); font-size:12px; display:block; margin-bottom:12px;}
+  .loupe-card p{font-size:14px; color:var(--ink-soft); margin-bottom:10px;}
+  .about h2{font-family:'Instrument Serif',serif; font-size:30px; font-weight:400; margin-bottom:18px;}
+  .about p{color:var(--ink-soft); font-size:15px; margin-bottom:16px; max-width:520px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+  .tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    border:1px solid rgba(23,24,26,0.25);
+    padding:5px 10px;
+    color:var(--ink-soft);
+  }
+
+  /* footer */
+  footer{padding:60px 0 40px;}
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:24px;
+  }
+  footer h2{font-family:'Instrument Serif',serif; font-size:32px; font-weight:400; margin-bottom:8px;}
+  footer p{color:var(--ink-soft); font-size:14px;}
+  .contact-link{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--red);
+    padding-bottom:2px;
+  }
+  .foot-meta{
+    display:flex; gap:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; color:var(--ink-soft);
+    margin-top:36px;
+    border-top:1px solid rgba(23,24,26,0.15);
+    padding-top:18px;
+  }
+
+  @media (max-width:760px){
+    .hero-grid, .about-grid{grid-template-columns:1fr; gap:32px;}
+    .sheet{grid-template-columns:repeat(2, 1fr);}
+    h1{font-size:36px;}
+    .selected-frame{aspect-ratio:16/10;}
+    nav.wrap{padding:16px 20px;}
+    .navlinks{gap:16px; font-size:12px;}
+    .wrap{padding:0 20px;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--red); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="holes">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">STUDIO<span>·</span>NAME</div>
+    <div class="navlinks">
+      <a href="#gallery">ผลงาน</a>
+      <a href="#about">แนะนำตัว</a>
+      <a href="#contact">ติดต่อ</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="frame-tag mono">ROLL 01 — FRAME 07 / SELECTED</span>
+        <h1>เก็บภาพที่<br><em>เลือกแล้ว</em><br>ไม่ใช่ทุกภาพที่ถ่าย</h1>
+        <p>พอร์ตโฟลิโอภาพประกอบและงานกราฟิก คัดสรรเป็นชุดผลงาน ไม่ใช่ฟีดที่ไหลผ่านไปเฉยๆ</p>
+        <div class="cta-row">
+          <a href="#gallery" class="btn">ดูผลงานที่คัดแล้ว</a>
+          <a href="#contact" class="btn ghost">ติดต่องาน</a>
+        </div>
+      </div>
+      <div class="selected-frame">
+        <div class="plate"></div>
+        <div class="circle-mark"></div>
+        <span class="tag mono">NOCTURNE — 07A</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip"><div class="holes">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div></div>
+
+  <section class="gallery wrap" id="gallery">
+    <div class="section-head">
+      <h2>Contact sheet</h2>
+      <span class="count mono">12 FRAMES · 4 ROLLS</span>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <section class="about wrap" id="about">
+    <div class="about-grid">
+      <div class="loupe-card">
+        <span class="mono">// LOUPE NOTE</span>
+        <p>เครื่องมือหลัก: ปากกาดิจิทัล ระบายด้วยชั้นสีทับซ้อน เน้นบรรยากาศมากกว่ารายละเอียด</p>
+        <p>รับงาน: ภาพประกอบบรรณาธิการ ปกหนังสือ อัตลักษณ์แบรนด์ขนาดเล็ก</p>
+        <p>ระยะเวลาโดยเฉลี่ย: 1–3 สัปดาห์ต่อชิ้นงาน</p>
+      </div>
+      <div>
+        <h2>เกี่ยวกับสตูดิโอ</h2>
+        <p>เขียนเรื่องราวของตัวเองตรงนี้ — ที่มา แรงบันดาลใจ หรือมุมมองที่ทำให้งานมีลายเซ็นเฉพาะตัว ไม่ต้องยาว แค่จริงใจพอให้คนอ่านจำได้</p>
+        <p>ทุกชิ้นในคอนแทคชีทด้านบนคือผลงานที่คัดเลือกแล้ว ไม่ใช่ทุกอย่างที่เคยวาด — เหมือนช่างภาพฟิล์มที่วงกลมเฉพาะเฟรมที่ดีที่สุดจากม้วนฟิล์ม</p>
+        <div class="tags">
+          <span>ILLUSTRATION</span><span>EDITORIAL</span><span>BRAND</span><span>CHARACTER DESIGN</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip"><div class="holes">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div></div>
+
+  <footer class="wrap" id="contact">
+    <div class="footer-grid">
+      <div>
+        <h2>ร่วมงานด้วยกัน</h2>
+        <p>เปิดรับงานใหม่ ทักมาคุยรายละเอียดได้เลย</p>
+      </div>
+      <a class="contact-link" href="mailto:hello@studioname.com">hello@studioname.com</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 STUDIO NAME</span>
+      <span>BANGKOK, TH</span>
+      <span>INSTAGRAM ↗</span>
+      <span>ARTSTATION ↗</span>
+    </div>
+  </footer>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+  <button class="modal-nav prev" id="modalPrev" aria-label="Previous frame">‹</button>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-art" id="modalArt">
+      <div class="art" id="modalArtBg" style="position:absolute; inset:0;"></div>
+      <div class="circle-mark" id="modalCircle" style="display:none;"></div>
+    </div>
+    <div class="modal-body">
+      <span class="mono" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-meta">
+        <span id="modalYear"></span>
+        <span id="modalMedium"></span>
+        <span id="modalClient"></span>
+      </div>
+    </div>
+  </div>
+  <button class="modal-nav next" id="modalNext" aria-label="Next frame">›</button>
+</div>
+
+<script>
+  // One entry per artwork — edit this array to add, remove, or update pieces.
+  // Replace each "bg" gradient with a real image, e.g. background:"url('images/piece01.jpg') center/cover"
+  const works = [
+    { num:"01A", pick:true,  title:"Nocturne",        cap:"ภาพประกอบสีน้ำเงินยามค่ำ", desc:"ชุดภาพที่สำรวจแสงในตอนกลางคืน ผ่านชั้นสีน้ำเงินและม่วงซ้อนกัน", year:"2026", medium:"Digital, layered ink", client:"Personal series", bg:"linear-gradient(150deg,#4a3f5c,#211c2c)" },
+    { num:"01B", pick:false, title:"Character study", cap:"เส้นและท่าทาง",             desc:"แบบฝึกหัดรายวันเรื่องท่าทางและสัดส่วนตัวละคร", year:"2026", medium:"Digital sketch", client:"Personal study", bg:"linear-gradient(150deg,#5c7a68,#28362e)" },
+    { num:"02A", pick:false, title:"Field notes",      cap:"ภาพร่างประจำวัน",          desc:"บันทึกภาพระหว่างเดินทาง วาดสดจากสถานที่จริง", year:"2025", medium:"Ink on paper", client:"Personal series", bg:"linear-gradient(150deg,#8a5b45,#3a2318)" },
+    { num:"02B", pick:true,  title:"Editorial piece",  cap:"ภาพประกอบบทความ",          desc:"ภาพประกอบสำหรับบทความ ตีความเนื้อหาผ่านสัญลักษณ์ภาพ", year:"2025", medium:"Digital, flat color", client:"Client work", bg:"linear-gradient(150deg,#7a4a55,#301f24)" },
+    { num:"03A", pick:false, title:"Brand mark",       cap:"สัญลักษณ์แบรนด์",          desc:"ออกแบบสัญลักษณ์ให้แบรนด์ขนาดเล็ก เน้นความเรียบและจดจำง่าย", year:"2025", medium:"Vector", client:"Client work", bg:"linear-gradient(150deg,#3f5c6b,#1a2831)" },
+    { num:"03B", pick:false, title:"Poster",           cap:"งานพิมพ์จำกัดจำนวน",       desc:"โปสเตอร์ชุดจำนวนจำกัด พิมพ์ระบบ risograph", year:"2025", medium:"Risograph print", client:"Personal series", bg:"linear-gradient(150deg,#6b5c3f,#312a1a)" },
+    { num:"04A", pick:true,  title:"Concept",          cap:"ฉากในจินตนาการ",           desc:"ภาพคอนเซปต์สำหรับโลกในจินตนาการที่กำลังพัฒนาเป็นซีรีส์", year:"2026", medium:"Digital painting", client:"Personal series", bg:"linear-gradient(150deg,#4f3f6b,#221a31)" },
+    { num:"04B", pick:false, title:"Palette study",    cap:"ทดลองสี",                  desc:"แบบฝึกหัดจัดชุดสี ทดลองอารมณ์ภาพจากโทนสีต่างกัน", year:"2025", medium:"Digital", client:"Personal study", bg:"linear-gradient(150deg,#3f6b5a,#1a3128)" },
+    { num:"05A", pick:false, title:"Portrait",         cap:"ภาพเหมือน",                desc:"ภาพเหมือนตีความใหม่ผ่านสไตล์เส้นเฉพาะตัว", year:"2025", medium:"Digital, ink line", client:"Client work", bg:"linear-gradient(150deg,#6b4a3f,#311e1a)" },
+    { num:"05B", pick:false, title:"Motion frame",     cap:"สตอรี่บอร์ด",              desc:"เฟรมจากสตอรี่บอร์ดสำหรับงานภาพเคลื่อนไหวสั้น", year:"2025", medium:"Storyboard", client:"Client work", bg:"linear-gradient(150deg,#4a5c6b,#1e2831)" },
+    { num:"06A", pick:false, title:"Texture study",    cap:"พื้นผิวและวัสดุ",          desc:"สำรวจพื้นผิวจากวัสดุจริง แปลงเป็นลายเส้นดิจิทัล", year:"2024", medium:"Mixed media", client:"Personal study", bg:"linear-gradient(150deg,#5c4a6b,#271e31)" },
+    { num:"06B", pick:false, title:"Type + image",     cap:"งานผสมตัวอักษร",           desc:"งานผสมภาพประกอบเข้ากับตัวอักษร สำหรับปกอีบุ๊ก", year:"2024", medium:"Digital", client:"Client work", bg:"linear-gradient(150deg,#6b5f4a,#312b1e)" }
+  ];
+
+  const sheet = document.getElementById("sheet");
+  works.forEach((w, i) => {
+    const el = document.createElement("div");
+    el.className = "frame" + (w.pick ? " pick" : "");
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", w.title + " — open detail");
+    el.innerHTML = `
+      <div class="art" style="background:${w.bg};"></div>
+      <span class="num mono">${w.num}</span>
+      ${w.pick ? '<div class="circle-mark" style="border-width:2px;"></div>' : ''}
+      <div class="cap">${w.title} — ${w.cap}</div>
+    `;
+    el.addEventListener("click", () => openModal(i));
+    el.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(i);} });
+    sheet.appendChild(el);
+  });
+
+  const overlay = document.getElementById("modalOverlay");
+  let current = 0;
+
+  function openModal(i){
+    current = i;
+    render();
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modalClose").focus();
+  }
+  function closeModal(){
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function render(){
+    const w = works[current];
+    document.getElementById("modalArtBg").style.background = w.bg;
+    document.getElementById("modalCircle").style.display = w.pick ? "block" : "none";
+    document.getElementById("modalTag").textContent = "FRAME " + w.num + (w.pick ? " · SELECTED" : "");
+    document.getElementById("modalTitle").textContent = w.title;
+    document.getElementById("modalDesc").textContent = w.desc;
+    document.getElementById("modalYear").textContent = "YEAR — " + w.year;
+    document.getElementById("modalMedium").textContent = "MEDIUM — " + w.medium;
+    document.getElementById("modalClient").textContent = "FOR — " + w.client;
+  }
+
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  overlay.addEventListener("click", e => { if(e.target === overlay) closeModal(); });
+  document.getElementById("modalNext").addEventListener("click", () => { current = (current + 1) % works.length; render(); });
+  document.getElementById("modalPrev").addEventListener("click", () => { current = (current - 1 + works.length) % works.length; render(); });
+  document.addEventListener("keydown", e => {
+    if(!overlay.classList.contains("open")) return;
+    if(e.key === "Escape") closeModal();
+    if(e.key === "ArrowRight") { current = (current + 1) % works.length; render(); }
+    if(e.key === "ArrowLeft") { current = (current - 1 + works.length) % works.length; render(); }
+  });
+</script>
+
+</body>
+</html>
